@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="playereventlistener"
+version="1.0.0"
+displayName="Player Event Listener"
+description='''
+A mod that listens to player join and quit events and sends HTTP requests.
+'''
+
+[[dependencies.playereventlistener]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.playereventlistener]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,)"
+ordering="NONE"
+side="BOTH"
