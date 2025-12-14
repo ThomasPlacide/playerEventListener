@@ -25,6 +25,9 @@ neoForge {
         }
         server {
             server()
+            
+            // Add HttpClient libraries to the runtime classpath
+            systemProperty 'mixin.debug.export', 'true'
         }
     }
     
@@ -36,7 +39,5 @@ neoForge {
 }
 
 dependencies {
-    // Apache HttpClient for HTTP requests
-    implementation 'org.apache.httpcomponents:httpclient:4.5.14'
-    implementation 'org.apache.httpcomponents:httpcore:4.4.16'
+    // Using Java's built-in HttpURLConnection - no external dependencies needed!
 }
