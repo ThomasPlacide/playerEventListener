@@ -15,7 +15,7 @@ import java.time.Instant;
 @Mod("playereventlistener")
 public class Main {
     
-    private static final String ENDPOINT_URL = "http://mcco-service.default.svc.cluster.local:5000/mc_co";
+    private static final String ENDPOINT_URL = "http://minecraft-server/mcco";
     
     public Main() {
         // Register this class to the event bus to listen for events
