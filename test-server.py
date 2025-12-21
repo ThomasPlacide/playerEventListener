@@ -13,7 +13,7 @@ class RequestHandler(BaseHTTPRequestHandler):
         body = self.rfile.read(content_length).decode('utf-8')
         
         print(f"\n{'='*60}")
-        print(f"[{datetime.now()}] POST /mc_co")
+        print(f"[{datetime.now()}] POST /mcco")
         print(f"{'='*60}")
         print(f"Body: {body}")
         try:
@@ -36,7 +36,7 @@ class RequestHandler(BaseHTTPRequestHandler):
             body = self.rfile.read(content_length).decode('utf-8')
         
         print(f"\n{'='*60}")
-        print(f"[{datetime.now()}] DELETE /mc_co")
+        print(f"[{datetime.now()}] DELETE /mcco")
         print(f"{'='*60}")
         if body:
             print(f"Body: {body}")
@@ -60,7 +60,7 @@ class RequestHandler(BaseHTTPRequestHandler):
 def run_server(port=5000):
     server_address = ('', port)
     httpd = HTTPServer(server_address, RequestHandler)
-    print(f"Test HTTP server running on http://localhost:{port}/mc_co")
+    print(f"Test HTTP server running on http://localhost:{port}/mcco")
     print("Waiting for requests from Minecraft mod...")
     print("Press Ctrl+C to stop\n")
     httpd.serve_forever()

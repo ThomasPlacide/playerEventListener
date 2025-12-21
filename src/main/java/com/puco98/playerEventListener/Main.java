@@ -15,7 +15,7 @@ import java.time.Instant;
 @Mod("playereventlistener")
 public class Main {
     
-    private static final String ENDPOINT_URL = "http://mcco.gbe.ovh:30183/mcco";
+    private static final String ENDPOINT_URL = "http://mcco-app-service:5000/mcco";
     
     public Main() {
         // Register this class to the event bus to listen for events
