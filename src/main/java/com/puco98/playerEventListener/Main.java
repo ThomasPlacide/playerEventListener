@@ -15,7 +15,7 @@ import java.time.Instant;
 @Mod("playereventlistener")
 public class Main {
     
-    private static final String ENDPOINT_URL = "http://mcco-app-service:5000/mcco";
+    private static final String ENDPOINT_URL = "http://mcco.gbe.ovh:30183/mcco";
     
     public Main() {
         // Register this class to the event bus to listen for events
@@ -43,12 +43,16 @@ public class Main {
     }
     
     private void sendPostRequest(String playerName, String playerUUID, String world_ID) {
+        
         try {
             URL url = new URL(ENDPOINT_URL);
+            
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("POST");
             conn.setRequestProperty("Content-Type", "application/json");
             conn.setDoOutput(true);
+            conn.setConnectTimeout(10000);
+            conn.setReadTimeout(10000);
             
             // Create JSON body with player data
             String timestamp = Instant.now().toString();
@@ -59,26 +63,50 @@ public class Main {
             try (OutputStream os = conn.getOutputStream()) {
                 byte[] input = jsonBody.getBytes(StandardCharsets.UTF_8);
                 os.write(input, 0, input.length);
+                os.flush();
             }
             
             int statusCode = conn.getResponseCode();
-            System.out.println("Player " + playerName + " joined - HTTP POST status: " + statusCode);
+            String responseMessage = conn.getResponseMessage();
+            
+            // Read response body
+            try {
+                java.io.InputStream is = (statusCode >= 400) ? conn.getErrorStream() : conn.getInputStream();
+                if (is != null) {
+                    java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(is, StandardCharsets.UTF_8));
+                    StringBuilder response = new StringBuilder();
+                    String line;
+                    while ((line = br.readLine()) != null) {
+                        response.append(line);
+                    }
+                    br.close();
+                }
+            } catch (Exception e) {
+            }
+            
+            System.out.println("[STDOUT]: Player " + playerName + " joined - HTTP POST status: " + statusCode);
             
             conn.disconnect();
             
-        } catch (IOException e) {
-            System.err.println("Failed to send POST request for player " + playerName);
+        } catch (Exception e) {
+            System.err.println("[MOD-ERROR] Failed to send POST request for player " + playerName);
+            System.err.println("[MOD-ERROR] Exception type: " + e.getClass().getName());
+            System.err.println("[MOD-ERROR] Exception message: " + e.getMessage());
             e.printStackTrace();
         }
     }
     
     private void sendDeleteRequest(String playerUUID, String world_ID) {
+        
         try {
             URL url = new URL(ENDPOINT_URL);
+            
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("DELETE");
             conn.setRequestProperty("Content-Type", "application/json");
             conn.setDoOutput(true);
+            conn.setConnectTimeout(10000);
+            conn.setReadTimeout(10000);
             
             // Create JSON body with player data
             String timestamp = Instant.now().toString();
@@ -89,15 +117,35 @@ public class Main {
             try (OutputStream os = conn.getOutputStream()) {
                 byte[] input = jsonBody.getBytes(StandardCharsets.UTF_8);
                 os.write(input, 0, input.length);
+                os.flush();
             }
             
             int statusCode = conn.getResponseCode();
-            System.out.println("Player " + playerUUID + " quit - HTTP DELETE status: " + statusCode);
+            String responseMessage = conn.getResponseMessage();
+            
+            // Read response body
+            try {
+                java.io.InputStream is = (statusCode >= 400) ? conn.getErrorStream() : conn.getInputStream();
+                if (is != null) {
+                    java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(is, StandardCharsets.UTF_8));
+                    StringBuilder response = new StringBuilder();
+                    String line;
+                    while ((line = br.readLine()) != null) {
+                        response.append(line);
+                    }
+                    br.close();
+                }
+            } catch (Exception e) {
+            }
+            
+            System.out.println("[STDOUT]: Player " + playerUUID + " quit - HTTP DELETE status: " + statusCode);
             
             conn.disconnect();
             
-        } catch (IOException e) {
-            System.err.println("Failed to send DELETE request for player " + playerUUID);
+        } catch (Exception e) {
+            System.err.println("[MOD-ERROR] Failed to send DELETE request for player " + playerUUID);
+            System.err.println("[MOD-ERROR] Exception type: " + e.getClass().getName());
+            System.err.println("[MOD-ERROR] Exception message: " + e.getMessage());
             e.printStackTrace();
         }
     }
